@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞升中心 - 卖方界面(由林承昊制作)</title>
+    <link rel="stylesheet" type="text/css" href="seller.css">
+</head>
+<body>
+    <header class="header">
+        <h1>💵飞升中心-卖方界面</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="switchToBuyerBtn">
+                    <span>🛒</span>切换到买方
+                </button>
+                <button class="nav-btn logout-btn" id="logoutBtn">
+                    <span>🔙</span>登出
+                </button>
+            </div>
+    </header>
+    <div class="container">
+        <div class="welcome-section">
+            <h2>欢迎回来,<span id="sellerNameDisplay">卖家</span>💳</h2>
+            <p>在这里可以飞升和管理你的商品，开启你的赚钱之旅🪦</p>
+        </div>
+        <div class="publish-section">
+            <h3>💰飞升新商品</h3>
+            <form class="publish-form" id="sellForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemName">商品名称</label>
+                        <input type="text" id="itemName" placeholder="请输入待飞升商品名称" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">待飞升商品分类</label>
+                        <select id="itemCategory" required>
+                            <option value="">请选择分类🛐</option>
+                            <option value="electronics">电子产品🎮</option>
+                            <option value="clothing">服饰鞋包👜</option>
+                            <option value="books">纸质书籍📖</option>
+                            <option value="furniture">家具用品🛏</option>
+                            <option value="sports">运动户外🏀</option>
+                            <option value="other">其他类型🔞</option>
+                            <option value="Military supplies">军工用品☢</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="itemDescription">待飞升商品简述</label>
+                    <textarea id="itemDescription" rows="4" placeholder="🙄💅简略描述商品概况,使用情况,新旧程度等"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemPrice">价格(¥)</label>
+                        <input type="number" id="itemPrice" placeholder="请输入价格" required min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCondition">商品成色</label>
+                        <select id="itemCondition" required>
+                            <option value="">请选择磨损程度</option>
+                            <option value="10">10成新(无磨损)</option>
+                            <option value="9">9成新</option>
+                            <option value="8">8成新</option>
+                            <option value="7">7成新(可以准备跳了)</option>
+                            <option value="6">6成新</option>
+                            <option value="5">5成新</option>
+                            <option value="<=4">低于4成新,赶紧跳了</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="itemImage">待飞升商品图片</label>
+                        <input type="url" id="itemImage" placeholder="请键入图片网址">
+                    </div>
+                    <button type="submit" class="publish-btn">
+                        <span>即刻飞升🚀</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <h2 class="section-title">📋 我的商品</h2>
+    <div class="item-grid" id="myItemsList">
+        <!-- 我的商品列表将通过 JavaScript 动态生成 -->
+    </div>
+
+    <h2 class="section-title">🔔 通知中心</h2>
+    <div class="notification-container" id="notificationContainer">
+        <div class="notification-item hint">
+            <h4>提示</h4>
+            <p>这里显示您商品的购买和飞升通知</p>
+            <div class="time">系统提示</div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <div class="profile-header">
+            <div class="profile-avatar" id="sellerAvatar">S</div>
+            <div class="profile-info">
+                <h3 id="sellerProfileName">卖家</h3>
+                <p>失信卖家，提供劣质商品⚠</p>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat-card">
+                <h4 id="totalItemsSold">0</h4>
+                <p>已飞升商品</p>
+            </div>
+            <div class="stat-card">
+                <h4 id="totalItemsForSale">0</h4>
+                <p>在售商品🏝</p>
+            </div>
+            <div class="stat-card">
+                <h4 id="revenue">¥0</h4>
+                <p>总收入⚠</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="notification" id="notification">
+        操作成功！
+    </div>
+    <script src="seller.js"></script>
+</body>
+</html>
